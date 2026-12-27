@@ -1,0 +1,3 @@
+# Test results
+
+Validated in the workspace with Python 3.14.7: `python -m pytest -q` completed with **16 passed**. `python -m compileall -q app dashboard scripts tests` passed. `python scripts/validate_jsonl.py` reported 10 valid JSONL records. The mandatory scenario suite covers invalid input, no answer preservation, confirmation override, ambiguous time, full slots, burning smell escalation, unsupported RAG questions, and do-not-call. SQLAlchemy schema creation and repeatable seed runs succeeded. Required FastAPI read routes returned HTTP 200; Streamlit started and returned HTTP 200. `docker compose config --quiet` passed without starting containers.

@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://shramii:shramii@postgres:5432/shramii
+      MONGO_URI: mongodb://mongo:27017
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      LANGCHAIN_TRACING_V2: ${LANGCHAIN_TRACING_V2:-false}
+      LANGCHAIN_API_KEY: ${LANGCHAIN_API_KEY:-}
+      LANGCHAIN_PROJECT: ${LANGCHAIN_PROJECT:-shramii-voice-ai-agent}
+    depends_on: [postgres, mongo]
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.address 0.0.0.0
+    ports: ["8501:8501"]
+    environment: [SHRAMII_API_URL=http://api:8000]
+    depends_on: [api]
+  postgres:
+    image: postgres:16
+    environment: [POSTGRES_USER=shramii, POSTGRES_PASSWORD=shramii, POSTGRES_DB=shramii]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+  mongo:
+    image: mongo:7
+    volumes: [mongo_data:/data/db]
+volumes:
+  postgres_data:
+  mongo_data:
